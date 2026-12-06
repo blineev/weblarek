@@ -22,7 +22,7 @@ console.log(
 // Получаем первый товар из модели
 const firstProduct = productsModel.getItems()[0];
 
-// Проверяем поиск товара по ID
+// Проверяем поиск товара по айди
 console.log(
     'Товар по ID:',
     productsModel.getItemById(firstProduct.id)
@@ -146,7 +146,7 @@ console.log(
     buyerModel.getData()
 );
 
-// Проверяем валидацию заполненных данных
+// Проверяем проверку заполненных данных
 console.log(
     'Ошибки после заполнения всех полей:',
     buyerModel.validate()
@@ -162,7 +162,7 @@ console.log(
 );
 
 
-// Создаём API-клиент
+// Создаём API клиент
 const apiClient = new Api(API_URL);
 
 // Создаём коммуникационный слой
@@ -171,10 +171,8 @@ const shopApi = new ShopApi(apiClient);
 // Получаем каталог товаров с сервера
 shopApi.getProducts()
     .then((response) => {
-        // Сохраняем полученные товары в модель каталога
         productsModel.setItems(response.items);
 
-        // Проверяем результат
         console.log(
             'Каталог товаров с сервера:',
             productsModel.getItems()
