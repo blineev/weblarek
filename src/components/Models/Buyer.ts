@@ -1,40 +1,49 @@
-
-import type { IBuyer } from '../../types';
+import type { IBuyer, TBuyerErrors } from '../../types';
 
 export class Buyer {
-    private data: Partial<IBuyer> = {};
+  private data: IBuyer = {
+    payment: null,
+    email: "",
+    phone: "",
+    address: "",
+  };
 
-    setData(data: Partial<IBuyer>): void {
-        this.data = { ...this.data, ...data };
+  setData(data: Partial<IBuyer>): void {
+    this.data = { ...this.data, ...data };
+  }
+
+  getData(): IBuyer {
+    return this.data;
+  }
+
+  clear(): void {
+    this.data = {
+      payment: null,
+      email: "",
+      phone: "",
+      address: "",
+    };
+  }
+
+  validate(): TBuyerErrors { 
+    const errors: TBuyerErrors = {};
+
+    if (!this.data.payment) {
+      errors.payment = "Не выбран способ оплаты";
     }
 
-    getData(): Partial<IBuyer> {
-        return this.data;
+    if (!this.data.address.trim()) {
+      errors.address = "Укажите адрес доставки";
     }
 
-    clear(): void {
-        this.data = {};
+    if (!this.data.email.trim()) {
+      errors.email = "Укажите email";
     }
 
-    validate(): Partial<Record<keyof IBuyer, string>> {
-        const errors: Partial<Record<keyof IBuyer, string>> = {};
-
-        if (!this.data.payment) {
-            errors.payment = 'Не выбран способ оплаты';
-        }
-
-        if (!this.data.address?.trim()) {
-            errors.address = 'Укажите адрес доставки';
-        }
-
-        if (!this.data.email?.trim()) {
-            errors.email = 'Укажите email';
-        }
-
-        if (!this.data.phone?.trim()) {
-            errors.phone = 'Укажите телефон';
-        }
-
-        return errors;
+    if (!this.data.phone.trim()) {
+      errors.phone = "Укажите телефон";
     }
+
+    return errors;
+  }
 }

@@ -161,6 +161,11 @@ console.log(
     buyerModel.getData()
 );
 
+console.log(
+    'Ошибки после очистки:',
+    buyerModel.validate()
+);
+
 
 // Создаём API клиент
 const apiClient = new Api(API_URL);
